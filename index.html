@@ -1822,6 +1822,7 @@ body.modal-open .whatsapp-float, body.modal-open #chat-launcher, body.modal-open
   #chat-window { max-height: calc(100svh - 120px); }
 }
 </style>
+  <script src="/cohesif-lien.js" defer></script>
 </head>
 <body>
 <a href="#contenu" class="skip-link">Aller au contenu</a>
@@ -2569,7 +2570,7 @@ async function sendForm(e) {
   btn.disabled = true;
 
   try {
-    const response = await fetch('https://formspree.io/f/mzdnndna', {
+    const response = await fetch('https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead', {
       method: 'POST',
       body: new FormData(document.getElementById('form')),
       headers: { 'Accept': 'application/json' }
@@ -2598,7 +2599,7 @@ async function sendRappel(e) {
   fd.append('_subject', 'Demande de rappel — Cohesif Net');
   fd.append('service', 'Demande de rappel');
   try {
-    const res = await fetch('https://formspree.io/f/mzdnndna', {
+    const res = await fetch('https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead', {
       method: 'POST',
       body: fd,
       headers: { 'Accept': 'application/json' }
@@ -3189,7 +3190,7 @@ document.getElementById('poles-track').addEventListener('scroll', function() {
       'Agent disponible : ' + (isAgentAvailable() ? 'OUI (heures ouvrables)' : 'NON — hors horaires') + '\n\n' +
       '— Historique conversation —\n' + (chatLog.length ? chatLog.join('\n') : '(pas de messages précédents)')
     );
-    fetch('https://formspree.io/f/mzdnndna', {
+    fetch('https://espace-groupe-cohesif.muddy-fog-dddb.workers.dev/api/public/lead', {
       method: 'POST',
       body: fd,
       headers: { 'Accept': 'application/json' }
